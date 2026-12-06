@@ -1,5 +1,9 @@
 # Changelog
 
+## [06/12/2026] 1.8.2
+
+- Upgraded dependencies to address CVEs
+
 ## [12/05/2026] 1.8.1
 
 - Forked for added Homebridge 2 compatibility and support for current Node.js releases.

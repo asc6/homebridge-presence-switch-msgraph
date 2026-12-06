@@ -1,6 +1,6 @@
 {
   "name": "homebridge-presence-switch-msgraph-v2",
-  "version": "1.8.1",
+  "version": "1.8.2",
   "description": "Switch for Microsoft Graph presence status",
   "license": "MIT",
   "keywords": [
@@ -28,15 +28,19 @@
     "homebridge": "^1.8.0 || ^2.0.0"
   },
   "dependencies": {
-    "adal-node": "0.2.1",
-    "node-fetch": "2.6.1",
+    "adal-node": "0.2.4",
+    "node-fetch": "2.7.0",
     "node-persist": "^4.0.1"
   },
   "devDependencies": {
-    "@types/node-fetch": "2.5.5",
+    "@types/node-fetch": "^2.6.13",
     "@types/node-persist": "^3.1.8",
     "@types/node": "^26.2.0",
     "homebridge": "^2.4.0",
     "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "axios": "^1.22.0",
+    "uuid": "11.1.1"
   }
 }
