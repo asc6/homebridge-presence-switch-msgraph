@@ -1,15 +1,17 @@
 {
   "name": "homebridge-presence-switch-msgraph",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "description": "Switch for Microsoft Graph presence status",
   "license": "MIT",
   "keywords": [
-    "homebridge-plugin"
+    "homebridge-plugin",
+    "supports-hap"
   ],
   "author": "Elio Struyf",
   "main": "dist/index.js",
   "scripts": {
-    "prepublish": "npm run build",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run build",
     "start": "tsc -w",
     "build": "tsc",
     "publish:next": "npm publish --tag next"
@@ -20,8 +22,8 @@
   },
   "bugs": {},
   "engines": {
-    "node": ">=0.12.0",
-    "homebridge": ">=0.2.0"
+    "node": "^22.13.0 || ^24.0.0 || ^26.0.0",
+    "homebridge": "^1.8.0 || ^2.0.0"
   },
   "dependencies": {
     "adal-node": "0.2.1",
@@ -31,8 +33,8 @@
   "devDependencies": {
     "@types/node-fetch": "2.5.5",
     "@types/node-persist": "^3.1.8",
-    "hap-nodejs": "0.4.51",
-    "homebridge": "1.1.6",
-    "typescript": "3.8.3"
+    "@types/node": "^26.2.0",
+    "homebridge": "^2.4.0",
+    "typescript": "^5.9.3"
   }
 }

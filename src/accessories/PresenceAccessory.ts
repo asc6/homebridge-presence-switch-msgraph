@@ -1,8 +1,5 @@
-/// <reference types="hap-nodejs" />
-
+import type { API, Characteristic, Service } from "homebridge" with { "resolution-mode": "import" };
 import {
-  Homebridge,
-  HomebridgeAccessory,
   PresenceConfig,
   Logger,
   Presence,
@@ -18,25 +15,25 @@ import { Activity } from "../models/Activity";
 const MSGRAPH_URL = `https://graph.microsoft.com`;
 const MSGRAPH_PRESENCE_PATH = `v1.0/me/presence`;
 
-export class PresenceAccessory implements HomebridgeAccessory {
-  private static api: Homebridge = null;
-  private static service: HAPNodeJS.Service = null;
-  private static characteristic: HAPNodeJS.Characteristic = null;
+export class PresenceAccessory {
+  private static api: API = null;
+  private static service: typeof Service = null;
+  private static characteristic: typeof Characteristic = null;
   private static version: string = null;
 
-  private accessoryService: HAPNodeJS.Service = null;
+  private accessoryService: Service = null;
   private storage: typeof persist;
   private auth: Auth = null;
 
-  private resetSwitch: HAPNodeJS.Service = null;
+  private resetSwitch: Service = null;
 
-  private switchOff: HAPNodeJS.Service = null;
-  private switchAway: HAPNodeJS.Service = null;
-  private switchBusy: HAPNodeJS.Service = null;
-  private switchAvailable: HAPNodeJS.Service = null;
-  private switchDnD: HAPNodeJS.Service = null;
+  private switchOff: Service = null;
+  private switchAway: Service = null;
+  private switchBusy: Service = null;
+  private switchAvailable: Service = null;
+  private switchDnD: Service = null;
 
-  private activitySwitches: { [name: string]: HAPNodeJS.Service } = {};
+  private activitySwitches: { [name: string]: Service } = {};
 
   private timeoutIdx: NodeJS.Timeout = null;
 
@@ -88,7 +85,7 @@ export class PresenceAccessory implements HomebridgeAccessory {
    * @param platformName
    */
   public static register(
-    homebridge: Homebridge,
+    homebridge: API,
     packageJSON: any,
     platformName: string
   ) {
@@ -111,7 +108,7 @@ export class PresenceAccessory implements HomebridgeAccessory {
   constructor(
     private log: Logger,
     options: PresenceConfig,
-    private api: Homebridge
+    private api: API
   ) {
     // Overwrite the default config
     this.config = Object.assign({}, this.config, options);

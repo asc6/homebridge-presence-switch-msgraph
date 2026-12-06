@@ -1,3 +1,5 @@
+import type { API, Characteristic, Service } from "homebridge" with { "resolution-mode": "import" };
+
 export interface Homebridge {
   _accessories: Accessories;
   _platforms: Accessories;
@@ -103,10 +105,10 @@ export interface HapLegacyTypes {
 }
 
 export interface Hap {
-  uuid: HAPNodeJS.uuid;
+  uuid: API["hap"]["uuid"];
   AccessoryLoader: Accessories;
-  Characteristic: HAPNodeJS.Characteristic;
-  Service: HAPNodeJS.Service;
+  Characteristic: typeof Characteristic;
+  Service: typeof Service;
 }
 
 export interface Accessories {
