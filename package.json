@@ -1,6 +1,6 @@
 {
   "name": "homebridge-presence-switch-msgraph-v2",
-  "version": "1.8.2",
+  "version": "1.8.3",
   "description": "Switch for Microsoft Graph presence status",
   "license": "MIT",
   "keywords": [

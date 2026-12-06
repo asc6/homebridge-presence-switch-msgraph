@@ -115,7 +115,7 @@ export class PresenceAccessory {
 
     // Register new switch
     this.accessoryService = new PresenceAccessory.service.Switch(
-      this.config.name,
+      `Monitor Teams Presence - ${this.config.name}`,
       ""
     );
     this.accessoryService
@@ -125,7 +125,7 @@ export class PresenceAccessory {
 
     // Register reset button
     this.resetSwitch = new PresenceAccessory.service.Switch(
-      `Reset - ${this.config.name}`,
+      `Reset Teams Authentication - ${this.config.name}`,
       "Reset"
     );
     this.resetSwitch
@@ -135,7 +135,7 @@ export class PresenceAccessory {
 
     // Register state switches
     this.switchOff = new PresenceAccessory.service.Switch(
-      `Switch Offline - ${this.config.name}`,
+      `Teams Offline - ${this.config.name}`,
       "Offline"
     );
     this.switchOff
@@ -143,7 +143,7 @@ export class PresenceAccessory {
       .updateValue(false);
 
     this.switchBusy = new PresenceAccessory.service.Switch(
-      `Switch Busy - ${this.config.name}`,
+      `Teams Busy - ${this.config.name}`,
       "Busy"
     );
     this.switchBusy
@@ -151,7 +151,7 @@ export class PresenceAccessory {
       .updateValue(false);
 
     this.switchAway = new PresenceAccessory.service.Switch(
-      `Switch Away - ${this.config.name}`,
+      `Teams Away - ${this.config.name}`,
       "Away"
     );
     this.switchAway
@@ -159,7 +159,7 @@ export class PresenceAccessory {
       .updateValue(false);
 
     this.switchAvailable = new PresenceAccessory.service.Switch(
-      `Switch Available - ${this.config.name}`,
+      `Teams Available - ${this.config.name}`,
       "Available"
     );
     this.switchAvailable
@@ -167,7 +167,7 @@ export class PresenceAccessory {
       .updateValue(false);
 
     this.switchDnD = new PresenceAccessory.service.Switch(
-      `Switch DnD - ${this.config.name}`,
+      `Teams Do Not Disturb - ${this.config.name}`,
       "DnD"
     );
     this.switchDnD
@@ -186,7 +186,7 @@ export class PresenceAccessory {
       for (const state of otherStates) {
         this.activitySwitches[state.toLowerCase()] =
           new PresenceAccessory.service.Switch(
-            `Switch ${state} - ${this.config.name}`,
+            `Teams ${state} - ${this.config.name}`,
             state
           );
         this.activitySwitches[state.toLowerCase()]

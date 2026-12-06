@@ -1,5 +1,10 @@
 # Changelog
 
+## [06/12/2026] 1.8.3
+
+- Changed names for the presence monitors
+- Clarified timing value unit
+
 ## [06/12/2026] 1.8.2
 
 - Upgraded dependencies to address CVEs
