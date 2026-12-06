@@ -1,5 +1,11 @@
 # Changelog
 
+## [12/05/2026] 1.8.1
+
+- Forked for added Homebridge 2 compatibility and support for current Node.js releases.
+- Added build preparation for Git-based installs.
+- Renamed the forked package to `homebridge-presence-switch-msgraph-v2`.
+
 ## [12/04/2024] 1.8.0
 
 - [#40](https://github.com/estruyf/homebridge-presence-switch-msgraph/issues/40): Added a reset button to clear the stored token

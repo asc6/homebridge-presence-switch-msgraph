@@ -1,9 +1,18 @@
 # Presence switch connected to Microsoft Graph
 
-[![verified-by-homebridge](https://badgen.net/badge/homebridge/verified/purple)](https://github.com/homebridge/homebridge/wiki/Verified-Plugins) 
-[![homebridge-presence-switch-msgraph](https://badgen.net/npm/v/homebridge-presence-switch-msgraph)](https://www.npmjs.com/package/homebridge-presence-switch-msgraph)
+This Homebridge 2-compatible fork is maintained by [asc6](https://github.com/asc6). Original made by Elio Struyf, many thanks to them for the work!
 
 More information for now can be found here: [https://www.eliostruyf.com/diy-building-busy-light-show-microsoft-teams-presence/](https://www.eliostruyf.com/diy-building-busy-light-show-microsoft-teams-presence/).
+
+## Installation
+
+If you previously installed the original package, uninstall it first to avoid loading both plugins. Run the following command in the homebridge UI terminal, then restart Homebridge.
+
+```
+npm install github:asc6/homebridge-presence-switch-msgraph#master
+```
+
+
 
 > **Info**: Since verions `1.3.0` the plugin added state switches. These switches can be used for `HomeKit` automation. You can still use the API approach as well. This now supports the `Do Not Disturb` mode as well.
 

@@ -208,7 +208,7 @@ export class PresenceAccessory {
     ).AccessoryInformation();
     const characteristic = PresenceAccessory.characteristic;
     informationService
-      .setCharacteristic(characteristic.Manufacturer, "Elio Struyf")
+      .setCharacteristic(characteristic.Manufacturer, "asc6")
       .setCharacteristic(characteristic.Model, "Presence Indicator")
       .setCharacteristic(characteristic.SerialNumber, "PI_01")
       .setCharacteristic(

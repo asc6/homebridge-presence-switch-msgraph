@@ -1,5 +1,5 @@
 {
-  "name": "homebridge-presence-switch-msgraph",
+  "name": "homebridge-presence-switch-msgraph-v2",
   "version": "1.8.1",
   "description": "Switch for Microsoft Graph presence status",
   "license": "MIT",
@@ -7,20 +7,22 @@
     "homebridge-plugin",
     "supports-hap"
   ],
-  "author": "Elio Struyf",
+  "author": "asc6",
   "main": "dist/index.js",
   "scripts": {
     "prepare": "npm run build",
-    "prepublishOnly": "npm run build",
     "start": "tsc -w",
     "build": "tsc",
     "publish:next": "npm publish --tag next"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/estruyf/homebridge-presence-switch-msgraph"
+    "url": "https://github.com/asc6/homebridge-presence-switch-msgraph.git"
   },
-  "bugs": {},
+  "homepage": "https://github.com/asc6/homebridge-presence-switch-msgraph#readme",
+  "bugs": {
+    "url": "https://github.com/asc6/homebridge-presence-switch-msgraph/issues"
+  },
   "engines": {
     "node": "^22.13.0 || ^24.0.0 || ^26.0.0",
     "homebridge": "^1.8.0 || ^2.0.0"
