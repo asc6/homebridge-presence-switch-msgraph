@@ -26,7 +26,7 @@
     },
     "interval": {
       "title": "Interval",
-      "description": "Polling interval.",
+      "description": "Polling interval in minutes. Minimum: 1 minute.",
       "type": "integer",
       "default": 1
     },
