@@ -4,7 +4,8 @@
   "required": [
     "name",
     "accessory",
-    "appId"
+    "appId",
+    "monitorMode"
   ],
   "properties": {
     "name": {
