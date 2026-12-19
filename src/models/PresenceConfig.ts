@@ -5,6 +5,7 @@ export interface PresenceConfig {
   accessory: string;
   appId: string;
   tenantId: string;
+  monitorMode: "force" | "restart" | "manual";
   interval: number;
   setColorApi: string;
   offApi: string;

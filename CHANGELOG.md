@@ -1,5 +1,10 @@
 # Changelog
 
+## [19/12/2026] 1.9.0
+
+- Added configurable startup and forced-on behavior for the main presence monitor switch
+- The default behavior is now restart 
+
 ## [06/12/2026] 1.8.3
 
 - Changed names for the presence monitors
