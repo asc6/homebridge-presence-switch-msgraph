@@ -11,6 +11,55 @@ import persist from "node-persist";
 
 const MS_LOGIN_URL = "https://login.microsoftonline.com";
 
+type AuthFailure = Error & { code?: string };
+
+function createAuthFailure(error: unknown, response: unknown): AuthFailure {
+  const responseDetails =
+    response && typeof response === "object"
+      ? (response as Record<string, unknown>)
+      : {};
+  const errorDetails =
+    error && typeof error === "object"
+      ? (error as Record<string, unknown>)
+      : {};
+  const code =
+    (typeof responseDetails.error === "string" && responseDetails.error) ||
+    (typeof errorDetails.code === "string" && errorDetails.code) ||
+    undefined;
+  const description =
+    (typeof responseDetails.error_description === "string" &&
+      responseDetails.error_description) ||
+    (typeof responseDetails.errorDescription === "string" &&
+      responseDetails.errorDescription) ||
+    undefined;
+  const errorMessage =
+    error instanceof Error
+      ? error.message
+      : typeof error === "string"
+        ? error
+        : undefined;
+  const failure = new Error(
+    description ||
+      errorMessage ||
+      code ||
+      "Authentication request failed without an error message"
+  ) as AuthFailure;
+  failure.code = code;
+  return failure;
+}
+
+function isInvalidGrant(error: unknown): boolean {
+  if (!error || typeof error !== "object") {
+    return typeof error === "string" && /\binvalid_grant\b/i.test(error);
+  }
+
+  const failure = error as AuthFailure;
+  return (
+    failure.code === "invalid_grant" ||
+    /\binvalid_grant\b/i.test(failure.message)
+  );
+}
+
 export interface Hash<TValue> {
   [key: string]: TValue;
 }
@@ -110,9 +159,10 @@ export class Auth {
       this.service.accessTokens[resource] = {
         expiresOn: tokenResponse.expiresOn as string,
         value: tokenResponse.accessToken,
-        refreshToken: tokenResponse.refreshToken,
+        refreshToken: tokenResponse.refreshToken || accessToken?.refreshToken,
       };
-      this.service.refreshToken = tokenResponse.refreshToken;
+      this.service.refreshToken =
+        tokenResponse.refreshToken || accessToken?.refreshToken;
       this.service.connected = true;
 
       await this.setToken(resource, this.service.accessTokens[resource]);
@@ -121,17 +171,28 @@ export class Auth {
 
       return this.service.accessTokens[resource].value;
     } catch (error) {
+      const failure = createAuthFailure(error, undefined);
       if (debug) {
-        log.info(`Error: ${error}`);
+        log.info(`Error: ${failure.message}`);
+      }
+
+      if (accessToken && accessToken.refreshToken && !isInvalidGrant(failure)) {
+        log.error(
+          `Failed to refresh an accessToken: ${failure.message}. The saved refresh token has been retained; no new sign-in was started.`
+        );
+        return null;
       }
 
       if (accessToken) {
         await this.removeToken(resource);
       }
 
-      log.error(`Failed to retrieve an accessToken: ${error.message}`);
+      log.error(`Failed to retrieve an accessToken: ${failure.message}`);
 
       this.service = new AuthService();
+      if (fetchNew) {
+        return null;
+      }
       return await this.ensureAccessToken(resource, log, debug, true);
     }
   }
@@ -188,11 +249,15 @@ export class Auth {
               log.info("");
             }
 
-            if (error) {
-              reject(
-                (response && (response as any).error_description) ||
-                  error.message
-              );
+            const failure = createAuthFailure(error, response);
+            if (
+              error ||
+              (response &&
+                ((response as any).error_description ||
+                  (response as any).errorDescription ||
+                  (response as any).error))
+            ) {
+              reject(failure);
               return;
             }
 
@@ -210,12 +275,15 @@ export class Auth {
                   log.info("");
                 }
 
-                if (error || (response as any).error_description) {
-                  reject(
-                    (response && (response as any).error_description) ||
-                      error.message ||
-                      (error as any).error_description
-                  );
+                const failure = createAuthFailure(error, response);
+                if (
+                  error ||
+                  (response &&
+                    ((response as any).error_description ||
+                      (response as any).errorDescription ||
+                      (response as any).error))
+                ) {
+                  reject(failure);
                   return;
                 }
 
@@ -263,11 +331,15 @@ export class Auth {
               log.info("");
             }
 
-            if (error || (response as any).error_description) {
-              reject(
-                (response && (response as any).error_description) ||
-                  error.message
-              );
+            const failure = createAuthFailure(error, response);
+            if (
+              error ||
+              (response &&
+                ((response as any).error_description ||
+                  (response as any).errorDescription ||
+                  (response as any).error))
+            ) {
+              reject(failure);
               return;
             }
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9.1
+
+- Preserve refresh tokens when Microsoft omits a replacement and retain saved credentials after non-`invalid_grant` refresh failures.
+- Report authentication error details when ADAL returns OAuth errors.
+
 ## [19/12/2026] 1.9.0
 
 - Added configurable startup and forced-on behavior for the main presence monitor switch
