@@ -29,7 +29,7 @@
       "title": "Monitor switch behavior",
       "description": "Choose whether the Monitor Teams Presence switch is forced on, enabled automatically on Homebridge startup/restart, or controlled manually.",
       "type": "string",
-      "default": "restart",
+      "default": "force",
       "oneOf": [
         {
           "title": "Force enabled",
