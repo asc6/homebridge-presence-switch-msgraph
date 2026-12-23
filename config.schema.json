@@ -10,7 +10,8 @@
     "type": "object",
     "required": [
       "name",
-      "appId"
+      "appId",
+      "monitorMode"
     ],
     "properties": {
       "name": {
@@ -23,6 +24,26 @@
         "description": "The GUID of the Azure AD app.",
         "type": "string",
         "default": ""
+      },
+      "monitorMode": {
+        "title": "Monitor switch behavior",
+        "description": "Choose whether the Monitor Teams Presence switch is forced on, enabled automatically on Homebridge startup/restart, or controlled manually.",
+        "type": "string",
+        "default": "force",
+        "oneOf": [
+          {
+            "title": "Force enabled",
+            "enum": [ "force" ]
+          },
+          {
+            "title": "Restart enabled",
+            "enum": [ "restart" ]
+          },
+          {
+            "title": "Manual only",
+            "enum": [ "manual" ]
+          }
+        ]
       },
       "interval": {
         "title": "Interval",
@@ -237,6 +258,7 @@
             [
                 "name",
                 "appId",
+                "monitorMode",
                 "tenantId",
                 "interval",
                 "startTime",

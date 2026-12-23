@@ -51,6 +51,7 @@ The `accessory` config could look like this:
   "accessory": "presence-switch",
   "name": "Presence Indicator",
   "appId": "707e1e80-fd26-46dd-bdd1-6d8e1a585eea",
+  "monitorMode": "restart",
   "interval": 1,
   "setColorApi": "http://127.0.0.1:5000/api/switch",
   "offApi": "http://127.0.0.1:5000/api/off",
@@ -89,6 +90,14 @@ The `accessory` config could look like this:
   "debug": true
 }
 ```
+
+`monitorMode` controls the `Monitor Teams Presence` switch:
+
+- `force`: turns monitoring on at startup and immediately restores it if switched off.
+- `restart`: turns monitoring on at startup, but allows manual on/off control afterward.
+- `manual`: preserves the existing behavior; monitoring runs only while manually enabled.
+
+The default is `restart`.
 
 Since version `1.3.0` the plugin contains 5 state switches:
 

@@ -65,6 +65,7 @@ export class PresenceAccessory {
     accessory: null,
     appId: null,
     tenantId: null,
+    monitorMode: "restart",
     interval: 1, // Every minute
     setColorApi: null,
     offApi: null,
@@ -242,6 +243,13 @@ export class PresenceAccessory {
       dir: storePath,
       forgiveParseErrors: true,
     });
+
+    if (this.config.monitorMode !== "manual") {
+      this.accessoryService
+        .getCharacteristic(PresenceAccessory.characteristic.On)
+        .updateValue(true);
+      this.setStatus(true, () => {});
+    }
   }
 
   /**
@@ -258,7 +266,11 @@ export class PresenceAccessory {
 
       this.accessoryService
         .getCharacteristic(PresenceAccessory.characteristic.On)
-        .updateValue(false);
+        .updateValue(this.config.monitorMode === "force");
+      if (this.config.monitorMode !== "force" && this.timeoutIdx) {
+        clearTimeout(this.timeoutIdx);
+        this.timeoutIdx = null;
+      }
 
       this.log.info(`Cleared the presence indicator cache.`);
 
@@ -300,6 +312,15 @@ export class PresenceAccessory {
           }
         });
     } else {
+      if (this.config.monitorMode === "force") {
+        this.log.info(`Monitor is forced on; ignoring off request.`);
+        this.accessoryService
+          .getCharacteristic(PresenceAccessory.characteristic.On)
+          .updateValue(true);
+        callback();
+        return;
+      }
+
       // Turned off
       if (this.timeoutIdx) {
         clearTimeout(this.timeoutIdx);
@@ -314,6 +335,11 @@ export class PresenceAccessory {
    * Presence polling
    */
   private presencePolling = async () => {
+    if (!this.isMonitorEnabled()) {
+      this.timeoutIdx = null;
+      return;
+    }
+
     const accessToken = await this.auth.ensureAccessToken(
       MSGRAPH_URL,
       this.log,
@@ -363,9 +389,13 @@ export class PresenceAccessory {
       }
     }
 
-    this.timeoutIdx = setTimeout(() => {
-      this.presencePolling();
-    }, (this.config.interval > 0 ? this.config.interval : 1) * 60 * 1000);
+    if (this.isMonitorEnabled()) {
+      this.timeoutIdx = setTimeout(() => {
+        this.presencePolling();
+      }, (this.config.interval > 0 ? this.config.interval : 1) * 60 * 1000);
+    } else {
+      this.timeoutIdx = null;
+    }
   };
 
   /**
@@ -456,11 +486,7 @@ export class PresenceAccessory {
    */
   private shouldCheckPresence() {
     // Check if switch is on or off
-    const state = (
-      this.accessoryService.getCharacteristic(
-        PresenceAccessory.characteristic.On
-      ) as any
-    ).value;
+    const state = this.isMonitorEnabled();
     if (this.config.debug) {
       this.log.info(`Current accessory state is: ${JSON.stringify(state)}`);
     }
@@ -518,5 +544,13 @@ export class PresenceAccessory {
       this.log.info(`Presence can be retrieved`);
     }
     return true;
+  }
+
+  private isMonitorEnabled(): boolean {
+    return Boolean(
+      (this.accessoryService.getCharacteristic(
+        PresenceAccessory.characteristic.On
+      ) as any).value
+    );
   }
 }
