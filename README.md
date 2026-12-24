@@ -1,6 +1,6 @@
 # Presence switch connected to Microsoft Graph
 
-This Homebridge 2-compatible fork is maintained by [asc6](https://github.com/asc6). Original made by Elio Struyf, many thanks to them for the work!
+This Homebridge 2-compatible fork is maintained by [asc6](https://github.com/asc6). It supports Node.js 22.20+, 24.x, and 26.x. Original made by Elio Struyf, many thanks to them for the work!
 
 More information for now can be found here: [https://www.eliostruyf.com/diy-building-busy-light-show-microsoft-teams-presence/](https://www.eliostruyf.com/diy-building-busy-light-show-microsoft-teams-presence/).
 

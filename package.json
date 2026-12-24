@@ -24,17 +24,17 @@
     "url": "https://github.com/asc6/homebridge-presence-switch-msgraph-v2/issues"
   },
   "engines": {
-    "node": "^22.13.0 || ^24.0.0 || ^26.0.0",
-    "homebridge": "^1.8.0 || ^2.0.0"
+    "node": "^22.20.0 || ^24.0.0 || ^26.0.0",
+    "homebridge": "^2.0.0"
   },
   "dependencies": {
     "adal-node": "0.2.4",
     "node-persist": "^4.0.4"
   },
   "devDependencies": {
-    "@types/node": "^26.6.12",
+    "@types/node": "^22.0.0",
     "@types/node-persist": "^3.1.8",
-    "homebridge": "^2.6.0",
+    "homebridge": "^2.0.0",
     "typescript": "^7.1.2"
   },
   "overrides": {

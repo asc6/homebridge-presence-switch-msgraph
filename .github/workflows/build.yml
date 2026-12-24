@@ -13,12 +13,29 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node-version: ["22", "24", "26"]
+        node-version: ["22.20.0", "24", "26"]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
           cache: npm
+      - name: Install dependencies and build
+        run: npm ci
+
+  homebridge-compat:
+    name: Build (Homebridge ${{ matrix.homebridge-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        homebridge-version: ["2.0.0", "2.6.0"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.20.0"
+          cache: npm
       - run: npm ci
+      - run: npm install --no-save --package-lock=false homebridge@${{ matrix.homebridge-version }}
       - run: npm run build

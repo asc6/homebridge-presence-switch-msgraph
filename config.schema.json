@@ -25,6 +25,12 @@
         "type": "string",
         "default": ""
       },
+      "tenantId": {
+        "title": "Azure AD tenant ID",
+        "description": "The GUID or URL of the tenant.",
+        "type": "string",
+        "default": ""
+      },
       "monitorMode": {
         "title": "Monitor switch behavior",
         "description": "Choose whether the Monitor Teams Presence switch is forced on, enabled automatically on Homebridge startup/restart, or controlled manually.",

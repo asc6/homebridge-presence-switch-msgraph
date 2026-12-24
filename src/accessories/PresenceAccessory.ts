@@ -68,7 +68,7 @@ export class PresenceAccessory {
     accessory: "",
     appId: "",
     tenantId: "",
-    monitorMode: "restart",
+    monitorMode: "force",
     interval: 1, // Every minute
     setColorApi: "",
     offApi: "",

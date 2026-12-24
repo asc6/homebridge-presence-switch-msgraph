@@ -86,7 +86,7 @@
     },
     "statusColors": {
       "title": "Status color",
-      "description": "Define the color values for the following states: 'available', 'busy', and 'away'.",
+      "description": "Define the color values for the following states: 'available', 'busy', 'away', and 'do not disturb'.",
       "type": "object",
       "default": {},
       "properties": {
@@ -111,7 +111,7 @@
               "type": "integer",
               "title": "The Green Schema",
               "description": "An explanation about the purpose of this instance.",
-              "default": 0
+              "default": 144
             },
             "blue": {
               "type": "integer",
@@ -136,13 +136,13 @@
               "type": "integer",
               "title": "The Red Schema",
               "description": "An explanation about the purpose of this instance.",
-              "default": 0
+              "default": 255
             },
             "green": {
               "type": "integer",
               "title": "The Green Schema",
               "description": "An explanation about the purpose of this instance.",
-              "default": 0
+              "default": 191
             },
             "blue": {
               "type": "integer",
@@ -167,7 +167,7 @@
               "type": "integer",
               "title": "The Red Schema",
               "description": "An explanation about the purpose of this instance.",
-              "default": 0
+              "default": 179
             },
             "green": {
               "type": "integer",
@@ -198,7 +198,7 @@
               "type": "integer",
               "title": "The Red Schema",
               "description": "An explanation about the purpose of this instance.",
-              "default": 0
+              "default": 149
             },
             "green": {
               "type": "integer",
@@ -218,7 +218,7 @@
     },
     "lightType": {
       "title": "Light type",
-      "description": "Define the type of light you want to show.",
+      "description": "Define the type of light you want to show (not yet supported).",
       "type": "string",
       "default": "switch",
       "oneOf": [
