@@ -1,5 +1,10 @@
 # Changelog
 
+## [12/24/2026] 1.10.1
+
+- Dependency updates
+- Github workflow configuration
+
 ## [12/23/2026] 1.10.0
 
 - Preserve refresh tokens when Microsoft omits a replacement and retain saved credentials after non-`invalid_grant` refresh failures.

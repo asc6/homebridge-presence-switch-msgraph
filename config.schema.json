@@ -1,5 +1,5 @@
 {
-  "$schema": "https://gist.githubusercontent.com/estruyf/d5696a00569fa67d14e83a965873e51c/raw/a3cfafa01d6d24bf89316ef372ba28ecd44e75ba/homebridge.schema.json",
+  "$schema": "https://raw.githubusercontent.com/asc6/homebridge-presence-switch-msgraph-v2/refs/heads/master/homebridge.schema.json",
   "pluginAlias": "presence-switch",
   "pluginType": "accessory",
   "singular": false,
