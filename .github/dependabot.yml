@@ -10,3 +10,13 @@ updates:
     target-branch: "dev"
     schedule:
       interval: "daily"
+    cooldown: # Limit risk of supply chain attacks
+      default-days: 5
+      semver-major-days: 30
+      semver-minor-days: 7
+      semver-patch-days: 3
+    assignees:
+      - "asc6"
+    commit-message:
+      # Prefix all commit messages with "npm: "
+      prefix: "npm"
