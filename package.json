@@ -1,6 +1,6 @@
 {
   "name": "homebridge-presence-switch-msgraph-v2",
-  "version": "1.10.0",
+  "version": "1.10.1",
   "description": "Switch for Microsoft Graph presence status",
   "license": "MIT",
   "keywords": [
@@ -17,11 +17,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/asc6/homebridge-presence-switch-msgraph.git"
+    "url": "https://github.com/asc6/homebridge-presence-switch-msgraph-v2.git"
   },
-  "homepage": "https://github.com/asc6/homebridge-presence-switch-msgraph#readme",
+  "homepage": "https://github.com/asc6/homebridge-presence-switch-msgraph-v2#readme",
   "bugs": {
-    "url": "https://github.com/asc6/homebridge-presence-switch-msgraph/issues"
+    "url": "https://github.com/asc6/homebridge-presence-switch-msgraph-v2/issues"
   },
   "engines": {
     "node": "^22.13.0 || ^24.0.0 || ^26.0.0",
@@ -29,15 +29,13 @@
   },
   "dependencies": {
     "adal-node": "0.2.4",
-    "node-fetch": "2.7.0",
-    "node-persist": "^4.0.1"
+    "node-persist": "^4.0.4"
   },
   "devDependencies": {
-    "@types/node-fetch": "^2.6.13",
+    "@types/node": "^26.6.12",
     "@types/node-persist": "^3.1.8",
-    "@types/node": "^26.2.0",
-    "homebridge": "^2.4.0",
-    "typescript": "^5.9.3"
+    "homebridge": "^2.6.0",
+    "typescript": "^7.1.2"
   },
   "overrides": {
     "axios": "^1.22.0",

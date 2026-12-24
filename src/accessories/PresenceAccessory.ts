@@ -1,8 +1,12 @@
-import type { API, Characteristic, Service } from "homebridge" with { "resolution-mode": "import" };
+import type {
+  AccessoryConfig,
+  API,
+  Characteristic,
+  Service,
+} from "homebridge" with { "resolution-mode": "import" };
 import {
   PresenceConfig,
   Logger,
-  Presence,
   Availability,
   StatusColors,
   RGB,
@@ -10,32 +14,31 @@ import {
 import persist from "node-persist";
 import { Auth, splitHours } from "../helpers";
 import { MsGraphService, BusyLightService } from "../services";
-import { Activity } from "../models/Activity";
 
 const MSGRAPH_URL = `https://graph.microsoft.com`;
 const MSGRAPH_PRESENCE_PATH = `v1.0/me/presence`;
 
 export class PresenceAccessory {
-  private static api: API = null;
-  private static service: typeof Service = null;
-  private static characteristic: typeof Characteristic = null;
-  private static version: string = null;
+  private static api: API;
+  private static service: typeof Service;
+  private static characteristic: typeof Characteristic;
+  private static version: string;
 
-  private accessoryService: Service = null;
-  private storage: typeof persist;
-  private auth: Auth = null;
+  private accessoryService!: Service;
+  private storage: typeof persist = persist;
+  private auth?: Auth;
 
-  private resetSwitch: Service = null;
+  private resetSwitch!: Service;
 
-  private switchOff: Service = null;
-  private switchAway: Service = null;
-  private switchBusy: Service = null;
-  private switchAvailable: Service = null;
-  private switchDnD: Service = null;
+  private switchOff!: Service;
+  private switchAway!: Service;
+  private switchBusy!: Service;
+  private switchAvailable!: Service;
+  private switchDnD!: Service;
 
   private activitySwitches: { [name: string]: Service } = {};
 
-  private timeoutIdx: NodeJS.Timeout = null;
+  private timeoutIdx?: NodeJS.Timeout;
 
   private readonly defaultColors: StatusColors = {
     available: {
@@ -61,18 +64,18 @@ export class PresenceAccessory {
   };
 
   private config: PresenceConfig = {
-    name: null,
-    accessory: null,
-    appId: null,
-    tenantId: null,
+    name: "",
+    accessory: "",
+    appId: "",
+    tenantId: "",
     monitorMode: "restart",
     interval: 1, // Every minute
-    setColorApi: null,
-    offApi: null,
-    onApi: null,
-    startTime: null,
-    endTime: null,
-    lightType: null,
+    setColorApi: "",
+    offApi: "",
+    onApi: "",
+    startTime: "",
+    endTime: "",
+    lightType: "switch",
     statusColors: this.defaultColors,
     weekend: false,
     debug: false,
@@ -108,7 +111,7 @@ export class PresenceAccessory {
 
   constructor(
     private log: Logger,
-    options: PresenceConfig,
+    options: AccessoryConfig,
     private api: API
   ) {
     // Overwrite the default config
@@ -122,7 +125,9 @@ export class PresenceAccessory {
     this.accessoryService
       .getCharacteristic(PresenceAccessory.characteristic.On)
       .updateValue(false)
-      .on("set", this.setStatus);
+      .on("set", (value, callback) =>
+        this.setStatus(Boolean(value), () => callback())
+      );
 
     // Register reset button
     this.resetSwitch = new PresenceAccessory.service.Switch(
@@ -132,7 +137,9 @@ export class PresenceAccessory {
     this.resetSwitch
       .getCharacteristic(PresenceAccessory.characteristic.On)
       .updateValue(false)
-      .on("set", this.reset);
+      .on("set", (value, callback) =>
+        this.reset(Boolean(value), () => callback())
+      );
 
     // Register state switches
     this.switchOff = new PresenceAccessory.service.Switch(
@@ -262,14 +269,14 @@ export class PresenceAccessory {
       `Triggered reset of the presence indicator cache. Status: ${on}.`
     );
     if (on) {
-      this.auth.removeToken(MSGRAPH_URL);
+      this.auth?.removeToken(MSGRAPH_URL);
 
       this.accessoryService
         .getCharacteristic(PresenceAccessory.characteristic.On)
         .updateValue(this.config.monitorMode === "force");
       if (this.config.monitorMode !== "force" && this.timeoutIdx) {
         clearTimeout(this.timeoutIdx);
-        this.timeoutIdx = null;
+        this.timeoutIdx = undefined;
       }
 
       this.log.info(`Cleared the presence indicator cache.`);
@@ -324,7 +331,7 @@ export class PresenceAccessory {
       // Turned off
       if (this.timeoutIdx) {
         clearTimeout(this.timeoutIdx);
-        this.timeoutIdx = null;
+        this.timeoutIdx = undefined;
       }
     }
 
@@ -336,11 +343,19 @@ export class PresenceAccessory {
    */
   private presencePolling = async () => {
     if (!this.isMonitorEnabled()) {
-      this.timeoutIdx = null;
+      this.timeoutIdx = undefined;
       return;
     }
 
-    const accessToken = await this.auth.ensureAccessToken(
+    const auth = this.auth;
+    if (!auth) {
+      this.log.error(
+        "Presence polling started before authentication was initialized."
+      );
+      return;
+    }
+
+    const accessToken = await auth.ensureAccessToken(
       MSGRAPH_URL,
       this.log,
       this.config.debug
@@ -349,7 +364,7 @@ export class PresenceAccessory {
       const shouldFetch = this.shouldCheckPresence();
 
       if (shouldFetch) {
-        const presence: Presence = await MsGraphService.get(
+        const presence = await MsGraphService.get(
           `${MSGRAPH_URL}/${MSGRAPH_PRESENCE_PATH}`,
           accessToken,
           this.log,
@@ -358,8 +373,8 @@ export class PresenceAccessory {
         if (presence && presence.availability) {
           const availability = this.getAvailability(presence.availability);
           const activity = presence.activity;
-          let color: RGB =
-            this.config.statusColors[activity] ||
+          let color =
+            this.config.statusColors[activity] ??
             this.config.statusColors[availability.toLowerCase()];
           if (!color || (!color.red && !color.green && !color.blue)) {
             color = this.defaultColors[availability.toLowerCase()];
@@ -368,12 +383,18 @@ export class PresenceAccessory {
           this.setSwitchState(availability, activity);
 
           if (this.config.setColorApi) {
-            await BusyLightService.post(
-              this.config.setColorApi,
-              color,
-              this.log,
-              this.config.debug
-            );
+            if (color) {
+              await BusyLightService.post(
+                this.config.setColorApi,
+                color,
+                this.log,
+                this.config.debug
+              );
+            } else {
+              this.log.warn(
+                `No status color is configured for activity "${activity}" or availability "${availability}".`
+              );
+            }
           }
         }
       } else {
@@ -394,7 +415,7 @@ export class PresenceAccessory {
         this.presencePolling();
       }, (this.config.interval > 0 ? this.config.interval : 1) * 60 * 1000);
     } else {
-      this.timeoutIdx = null;
+      this.timeoutIdx = undefined;
     }
   };
 
@@ -402,7 +423,10 @@ export class PresenceAccessory {
    * Turn the right state on/off of the state switches
    * @param availability
    */
-  private setSwitchState(availability: Availability, activity: Activity) {
+  private setSwitchState(
+    availability: Availability,
+    activity: string | null
+  ) {
     const characteristic = PresenceAccessory.characteristic.On;
 
     if (
