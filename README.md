@@ -9,7 +9,7 @@ More information for now can be found here: [https://www.eliostruyf.com/diy-buil
 If you previously installed the original package, uninstall it first to avoid loading both plugins. Run the following command in the homebridge UI terminal, then restart Homebridge.
 
 ```
-npm install github:asc6/homebridge-presence-switch-msgraph#master
+npm install github:asc6/homebridge-presence-switch-msgraph-v2#master
 ```
 
 

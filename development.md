@@ -7,7 +7,7 @@ Run the following commands:
 ```
 nvm use v12
 cd ~/.nvm/versions/node/v12.20.0/bin/
-homebridge -D -I -U ~/nodejs/homebridge-presence-switch-msgraph/debug -P ~/nodejs/homebridge-presence-switch-msgraph
+homebridge -D -I -U ~/nodejs/homebridge-presence-switch-msgraph-v2/debug -P ~/nodejs/homebridge-presence-switch-msgraph-v2
 ```
 
 Sample `config.json` file to put in the `debug` folder:
