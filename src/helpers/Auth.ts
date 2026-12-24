@@ -83,8 +83,8 @@ class AuthService {
 }
 
 export class Auth {
-  private authCtx: AuthenticationContext = null;
-  private service: AuthService = null;
+  private authCtx!: AuthenticationContext;
+  private service!: AuthService;
   private userCodeInfo?: UserCodeInfo;
 
   constructor(
