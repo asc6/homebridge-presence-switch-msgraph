@@ -32,7 +32,7 @@
     "node-persist": "^4.0.4"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
+    "@types/node": "^26.6.10",
     "@types/node-persist": "^3.1.8",
     "homebridge": "^2.0.0",
     "typescript": "^7.1.2"
